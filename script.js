@@ -11,7 +11,7 @@ const bundeslaender = {
   "Burgenland": 
     ["Eisenstadt", "Güssing", "Neusiedl am See", "Oberpullendorf", "Oberwart", "Loretto", "Pinkafeld", "Hornstein"],
   "Kärnten": 
-    ["Feldkirchen", "Hermagor", "Klagenfurt", "Spittal an der Drau", "St. Veit an der Glan", "Villach", "Völkermarkt", "Wolfsberg"],
+    ["Feldkirchen", "Hermagor", "Klagenfurt", "Spittal an der Drau", "St. Veit an der Glan", "Villach", "Völkermarkt", "Wolfsberg","Wertschach"],
   "Niederösterreich": 
     ["Amstetten", "Baden", "Gänserndorf", "Gmünd", "Hollabrunn", "Horn", "Klosterneuburg", "Korneuburg", "Krems", "Lilienfeld", "Melk", "Mistelbach", "Mödling", "Neunkirchen", "Scheibbs", "Schwechat", "St. Pölten", "Tulln", "Waidhofen an der Thaya", "Wiener Neustadt", "Zwettl","Fischamend",	"Alland", "Bad Vöslau", "Göllersdorf", "Hainburg an der Donau", "Mauer bei Amstetten", "Stockerau", "Bruck an der Leitha"],
   "Oberösterreich": 
@@ -59,42 +59,63 @@ const locations = [...new Set(
 
 // LOCATION DROPDOWN
 
-const locationFilters = document.createElement("select");
-locationFilters.id = "location-select";
-locationFilters.setAttribute("aria-label", "Standort");
+const locationFilters = document.createElement("details");
+locationFilters.id = "location-picker";
 
-locationFilters.appendChild(
-  new Option("Standort", "")
-);
+const locationHeading = document.createElement("summary");
+locationHeading.textContent = "Standort";
+locationFilters.appendChild(locationHeading);
+
+const locationOptions = document.createElement("div");
+locationOptions.className = "location-options";
+
+function addLocation(location) {
+  const label = document.createElement("label");
+  const checkbox = document.createElement("input");
+
+  checkbox.type = "checkbox";
+  checkbox.value = location;
+
+  label.append(checkbox, " " + location);
+  locationOptions.appendChild(label);
+}
 
 const assignedLocations = new Set();
 
 Object.entries(bundeslaender).forEach(([land, cities]) => {
-  const group = document.createElement("optgroup");
-  group.label = land;
-
-  cities
+  const availableCities = cities
     .filter(city => locations.includes(city))
-    .sort((a, b) => a.localeCompare(b, "de"))
-    .forEach(city => {
-      group.appendChild(new Option(city, city));
-      assignedLocations.add(city);
-    });
+    .sort((a, b) => a.localeCompare(b, "de"));
 
-  if (group.children.length > 0) {
-    locationFilters.appendChild(group);
-  }
+  if (availableCities.length === 0) return;
+
+  const heading = document.createElement("div");
+  heading.className = "location-heading";
+  heading.textContent = land;
+  locationOptions.appendChild(heading);
+
+  availableCities.forEach(city => {
+    addLocation(city);
+    assignedLocations.add(city);
+  });
 });
 
 locations.forEach(location => {
   if (!assignedLocations.has(location)) {
-    locationFilters.appendChild(
-      new Option(location, location)
-    );
+    addLocation(location);
   }
 });
 
+locationFilters.appendChild(locationOptions);
 filters.appendChild(locationFilters);
+
+locationFilters.addEventListener("change", () => {
+  const count = locationFilters.querySelectorAll("input:checked").length;
+
+  locationHeading.textContent = count
+    ? "Standort (" + count + " ausgewählt)"
+    : "Standort";
+});
 
 // TAG FILTERS
 
@@ -126,7 +147,9 @@ function filterOrganisations() {
     ...tagFilters.querySelectorAll("input:checked")
   ].map(input => input.value);
 
-  const selectedLocation = locationFilters.value;
+  const selectedLocations = [
+  ...locationFilters.querySelectorAll("input:checked")
+].map(input => input.value);
   const query = search.value.toLowerCase().trim();
 
   const availableTags = new Set();
@@ -138,8 +161,10 @@ function filterOrganisations() {
     );
 
     const matchesLocation =
-      selectedLocation === "" ||
-      getLocations(org).includes(selectedLocation);
+      selectedLocations.length === 0 ||
+      selectedLocations.some(location =>
+      getLocations(org).includes(location)
+      );
 
     const matchesSearch = (
       org.textContent + " " +
@@ -168,7 +193,7 @@ function filterOrganisations() {
       !availableTags.has(checkbox.value);
   });
 
-  results.textContent = count + " Organisationen gefunden";
+  results.textContent = count + " Anknüpfungspunkt(e) gefunden";
 }
 
 // DISPLAY TAGS ON ORGANISATION CARDS
