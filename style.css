@@ -1,6 +1,6 @@
 body {
   background-color: #f5f0e6;
-  color: EFF7CF;
+  color: #000f08;
   font-family: Cochin, serif;
   padding: 40px;
   text-align: justify;
@@ -313,4 +313,44 @@ p {
 #location-picker input[type="checkbox"] {
   position: static;
   opacity: 1;
+}
+
+#location-picker #location-search {
+  display: block;
+  position: static;
+  opacity: 1;
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  margin-top: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.location-group {
+  margin-bottom: 5px;
+  padding: 8px;
+  background-color: #f5f0e6;
+  border-radius: 5px;
+}
+
+.location-group summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.location-group label {
+  margin-left: 15px !important;
+  white-space: normal !important;
+}
+
+.location-group[hidden] {
+  display: none !important;
+}
+
+.location-options {
+  max-height: 350px;
+  overflow-y: auto;
 }
