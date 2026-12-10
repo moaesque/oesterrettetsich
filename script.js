@@ -6,16 +6,16 @@ const results = document.getElementById("results");
 const orgContainer = document.getElementById("orgas");
 
 const bundeslaender = {
-  "Wien": ["Wien"],
   "Online": ["Online"],
+  "Wien": ["Wien"],
   "Burgenland": 
     ["Eisenstadt", "Güssing", "Neusiedl am See", "Oberpullendorf", "Oberwart", "Loretto", "Pinkafeld", "Hornstein"],
   "Kärnten": 
     ["Feldkirchen", "Hermagor", "Klagenfurt", "Spittal an der Drau", "St. Veit an der Glan", "Villach", "Völkermarkt", "Wolfsberg","Wertschach"],
   "Niederösterreich": 
-    ["Amstetten", "Baden", "Gänserndorf", "Gmünd", "Hollabrunn", "Horn", "Klosterneuburg", "Korneuburg", "Krems", "Lilienfeld", "Melk", "Mistelbach", "Mödling", "Neunkirchen", "Scheibbs", "Schwechat", "St. Pölten", "Tulln", "Waidhofen an der Thaya", "Wiener Neustadt", "Zwettl","Fischamend",	"Alland", "Bad Vöslau", "Göllersdorf", "Hainburg an der Donau", "Mauer bei Amstetten", "Stockerau", "Bruck an der Leitha"],
+    ["Amstetten", "Baden", "Gänserndorf", "Gmünd", "Hollabrunn", "Horn", "Klosterneuburg", "Korneuburg", "Krems", "Lilienfeld", "Melk", "Mistelbach", "Mödling", "Neunkirchen", "Scheibbs", "Schwechat", "St. Pölten", "Tulln", "Waidhofen an der Thaya", "Wiener Neustadt", "Zwettl","Fischamend",	"Alland", "Bad Vöslau", "Göllersdorf", "Hainburg an der Donau", "Mauer bei Amstetten", "Stockerau", "Bruck an der Leitha","Waidhofen an der Ybbs","Gaming", "Kirchstetten"],
   "Oberösterreich": 
-    ["Braunau am Inn", "Eferding", "Freistadt", "Gmunden", "Grieskirchen", "Kirchdorf an der Krems", "Linz", "Perg", "Ried im Innkreis", "Rohrbach", "Schärding", "Steyr", "Traun", "Vöcklabruck", "Wels","Mondsee", 	"Leonding", "St. Georgen im Attergau", "Stadl-Paura", 	"Gallneukirchen", "Luftenberg", "Mauthausen", "St. Georgen an der Gusen", "Wolfsegg am Hausruck", "Bad Ischl", "Ebensee", "Sierning"],
+    ["Braunau am Inn", "Eferding", "Freistadt", "Gmunden", "Grieskirchen", "Kirchdorf an der Krems", "Linz", "Perg", "Ried im Innkreis", "Rohrbach", "Schärding", "Steyr", "Traun", "Vöcklabruck", "Wels","Mondsee", 	"Leonding", "St. Georgen im Attergau", "Stadl-Paura", 	"Gallneukirchen", "Luftenberg", "Mauthausen", "St. Georgen an der Gusen", "Wolfsegg am Hausruck", "Bad Ischl", "Ebensee", "Sierning", "Adlwang", "Altmünster", "Arbing", "Bad Zell", "Eggendorf im Traunkreis", "Gunskirchen", "Klaus an der Pyhrnbahn", "Königswiesen", "Lohnsburg am Kobernaußerwald", "Molln", "Naarn im Machlande", "Offenhausen", "Pennewang", "Schardenberg", "Schlierbach", "St. Georgen am Walde", "Tragwein"],
   "Salzburg": 
     ["Bischofshofen", "Hallein", "Salzburg", "Zell am See","Wals-Siezenheim", "Neumarkt am Wallersee", "Tamsweg", "Bruck an der Großglocknerstraße", "Mittersill", "Saalfelden", "St. Johann im Pongau"],
   "Steiermark": 
@@ -37,7 +37,7 @@ function getTags(org) {
 function getLocations(org) {
   return (org.dataset.location || "")
     .split(",")
-    .map(location => location.trim())
+    .map(location => location.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
 
@@ -66,10 +66,18 @@ const locationHeading = document.createElement("summary");
 locationHeading.textContent = "Standort";
 locationFilters.appendChild(locationHeading);
 
+// Location search
+
+const locationSearch = document.createElement("input");
+locationSearch.type = "search";
+locationSearch.id = "location-search";
+locationSearch.placeholder = "Eine oder mehrere Orte suchen …";
+locationFilters.appendChild(locationSearch);
+
 const locationOptions = document.createElement("div");
 locationOptions.className = "location-options";
 
-function addLocation(location) {
+function addLocation(location, container) {
   const label = document.createElement("label");
   const checkbox = document.createElement("input");
 
@@ -77,10 +85,28 @@ function addLocation(location) {
   checkbox.value = location;
 
   label.append(checkbox, " " + location);
-  locationOptions.appendChild(label);
+  container.appendChild(label);
 }
 
+// Individual Bundesland dropdowns
+
 const assignedLocations = new Set();
+
+function addLocationGroup(land, cities) {
+  const group = document.createElement("details");
+  group.className = "location-group";
+
+  const heading = document.createElement("summary");
+  heading.textContent = land;
+  group.appendChild(heading);
+
+  cities.forEach(city => {
+    addLocation(city, group);
+    assignedLocations.add(city);
+  });
+
+  locationOptions.appendChild(group);
+}
 
 Object.entries(bundeslaender).forEach(([land, cities]) => {
   const availableCities = cities
@@ -89,28 +115,54 @@ Object.entries(bundeslaender).forEach(([land, cities]) => {
 
   if (availableCities.length === 0) return;
 
-  const heading = document.createElement("div");
-  heading.className = "location-heading";
-  heading.textContent = land;
-  locationOptions.appendChild(heading);
-
-  availableCities.forEach(city => {
-    addLocation(city);
-    assignedLocations.add(city);
-  });
+  addLocationGroup(land, availableCities);
 });
 
-locations.forEach(location => {
-  if (!assignedLocations.has(location)) {
-    addLocation(location);
-  }
-});
+// Locations not yet assigned to a Bundesland
+
+const otherLocations = locations.filter(
+  location => !assignedLocations.has(location)
+);
+
+if (otherLocations.length) {
+  addLocationGroup("Weitere Standorte", otherLocations);
+}
 
 locationFilters.appendChild(locationOptions);
 filters.appendChild(locationFilters);
 
+// Search within locations
+
+locationSearch.addEventListener("input", () => {
+  const query = locationSearch.value.toLowerCase().trim();
+
+  locationOptions.querySelectorAll(".location-group").forEach(group => {
+    const land = group.querySelector("summary")
+      .textContent.toLowerCase();
+
+    let hasMatch = false;
+
+    group.querySelectorAll("label").forEach(label => {
+      const matches =
+        label.textContent.toLowerCase().includes(query) ||
+        land.includes(query);
+
+      label.hidden = !matches;
+
+      if (matches) hasMatch = true;
+    });
+
+    group.hidden = !hasMatch;
+    group.open = Boolean(query && hasMatch);
+  });
+});
+
+// Count selected locations
+
 locationFilters.addEventListener("change", () => {
-  const count = locationFilters.querySelectorAll("input:checked").length;
+  const count = locationFilters.querySelectorAll(
+    "input[type='checkbox']:checked"
+  ).length;
 
   locationHeading.textContent = count
     ? "Standort (" + count + " ausgewählt)"
@@ -124,7 +176,7 @@ tagFilters.className = "filter-group";
 
 const heading = document.createElement("div");
 heading.className = "filter-title";
-heading.textContent = "Art";
+heading.textContent = "Filter";
 tagFilters.appendChild(heading);
 
 tags.forEach(tag => {
