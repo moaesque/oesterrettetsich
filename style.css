@@ -1,0 +1,76 @@
+body {
+  background-color: #f5f0e6;
+  color: #242424;
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+
+h1 {
+  color: #a51d24;
+  font-size: 48px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: normal;
+}
+.organisation {
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.organisation h3 {
+  margin-top: 0;
+}
+.tagbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.tag {
+  background-color: #eeeeee;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.organisation a {
+  display: inline-block;
+  background-color: #a51d24;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.organisation a:hover {
+  background-color: #7d151b;
+}
+#orgas {
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+} 
+
+.orga-button {
+  display: inline-block;
+  background-color: #a51d24;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.orga-button:hover {
+  background-color: #7d151b;
+}
