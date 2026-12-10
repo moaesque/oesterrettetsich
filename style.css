@@ -1,19 +1,40 @@
 body {
   background-color: #f5f0e6;
-  color: #242424;
-  font-family: Arial, sans-serif;
+  color: EFF7CF;
+  font-family: Cochin, serif;
   padding: 40px;
 }
 
 h1 {
-  color: #a51d24;
+  color: #732c2c;
   font-size: 48px;
+  font-family: Futura, sans-serif;
 }
 
 h2 {
-  font-size: 22px;
+  font-size: 25px;
+  color: #000F08;
+  font-weight: normal;
+  font-family: Futura, sans-serif;
+}
+
+h3 { 
+  font-size: 23px;
+  font-family: Futura, sans-serif;
   font-weight: normal;
 }
+
+h4 {
+  font-size: 18px;
+  font-family: futura, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+p {
+  font-size: 18px;
+}
+
 .organisation {
   background-color: white;
   border: 1px solid #cccccc;
@@ -25,6 +46,7 @@ h2 {
 .organisation h3 {
   margin-top: 0;
 }
+
 .tagbox {
   display: flex;
   flex-wrap: wrap;
@@ -33,7 +55,7 @@ h2 {
 }
 
 .tag {
-  background-color: #eeeeee;
+  background-color: #BAA7B0;
   border-radius: 4px;
   padding: 4px 8px;
   font-size: 12px;
@@ -41,7 +63,7 @@ h2 {
 
 .organisation a {
   display: inline-block;
-  background-color: #a51d24;
+  background-color: #732C2C;
   color: white;
   padding: 8px 16px;
   border-radius: 5px;
@@ -50,8 +72,9 @@ h2 {
 }
 
 .organisation a:hover {
-  background-color: #7d151b;
+  background-color: #420C14;
 }
+
 #orgas {
   max-height: 600px;
   overflow-y: auto;
@@ -62,15 +85,111 @@ h2 {
 
 .orga-button {
   display: inline-block;
-  background-color: #a51d24;
+  background-color: #732C2C;
   color: white;
-  padding: 15px 25px;
-  border-radius: 8px;
+  padding: 0px 25px;
+  border-radius: 15px;
   text-decoration: none;
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 15px;
+  font-weight: normal;
+  font-family: futura, sans-serif;
 }
 
 .orga-button:hover {
-  background-color: #7d151b;
+  background-color: #420C14;
+}
+
+.home-button {
+ display: inline-block;
+ background-color: #732C2C;
+ color: white;
+ padding: 8px 16px;
+ border-radius: 5px;
+ font-size: 14px;
+}
+
+.home-button:hover{
+  background-color: #420C14;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+#filters label {
+  position: relative;
+  background-color: #e5dfd3;
+  color: #242424;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#filters input {
+  display: block;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+#filters label:has(input:checked) {
+  background-color: #BAA7B0;
+  color:#000f08;
+}
+
+#filters label:hover,
+#filters label:focus-within {
+  outline: 1px solid #732C2C;
+}
+
+#search {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.filter-title {
+  width: 100%;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: futura, sans-serif;
+  color: #000F08;
+  margin-bottom: 5px;
+}
+
+.location-tag {
+  background-color: #EFF7CF;
+  color: #000f08;
+}
+
+#filters label[hidden],
+.organisation[hidden] {
+  display: none !important;
+}
+
+#location-select {
+  width: 100%;
+  padding: 10px;
+  background-color: #e5dfd3;
+  color: #000f08;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
 }
