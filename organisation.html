@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
   <head>
     <meta charset="UTF-8">
@@ -7,84 +7,272 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <a href="./index.html">← Startseite</a>
-    <h1>Wo man sich in Wien anschließen kann</h1>
+    <a href="./index.html" class="home-button">← Startseite</a>
+    <h1>Anknüpfungspunkte</h1>
     <input id="search" type="search" placeholder="Suchen …">
     <div id="filters"></div>
     <p id="results"></p>
     <div id="orgas"> 
-    <!-- tags: menschenrechte, demokratie, international, antirassismus, NGO, Verein, Beratung, Unterstützung, Gewerkschaft, Arbeit, Jugend, Kollektiv, Mobilisieren, Antikapitalismus, Antifaschismus, Feminismus, Klima, Aktivismus-->
+    <!-- tags: menschenrechte, demokratie, international, antirassismus, NGO, Verein, Beratung, Unterstützung, Gewerkschaft, Arbeit, Jugend, Kollektiv, Mobilisieren, Antikapitalismus, Antifaschismus, Feminismus, Klima, Wohnen, Aktivismus, LGBTQ+, Partei, Suchthilfe, Behinderung-->
+
       <article id="Amnesty"
       class="organisation" 
-      data-tags="NGO, Verein, Menschenrechte, Demokratie, International, Informieren">
+      data-tags="NGO, Verein, Menschenrechte, Demokratie, International, Informieren"
+      data-location="Wien, Graz, Linz, Salzburg, Innsbruck, Leoben, Amstetten, Krems, Neunkirchen">
       <h3>Amnesty International Austria</h3>
       <p> Amnesty International setzt sich durch Recherche, Aufklärungsarbeit, Kampagnen und politische Interessenvertretung für den Schutz der Menschenrechte in Österreich und weltweit ein.</p>
       <a href="https://www.amnesty.at/" target="_blank">Website</a> 
+      <a href="https://www.amnesty.at/mitmachen/gemeinsam-aktiv/" target="_blank">Ortsgruppen finden</a>
       </article> <!-- amnesty-->
+
       <article id="ZARA"
       class="organisation"
-      data-tags="Antirassismus, Verein, Unterstützung, Informieren">
+      data-tags="Antirassismus, Verein, Unterstützung, Informieren"
+      data-location="Wien, Online">
       <h3>ZARA - Zivilcourage und Anti-Rassismus-Arbeit</h3>
       <p> ZARA bekämpft Rassismus und Hass im Netz durch kostenlose Beratung, Dokumentation, Bildungsarbeit und öffentliche Sensibilisierung. </p>
-      <a href="zara.or.at" target="_blank">Website</a>
+      <a href="https://zara.or.at" target="_blank">Website</a>
       <a href="https://zara.or.at/beratung" target="_blank">Kostenlose Beratung</a>
       </article> <!-- ZARA-->
+
       <article id="oegb"
       class="organisation"
-      data-tags="Unterstützung, Vernetzen, Informieren, Gewerkschaft, Arbeit">
+      data-tags="Unterstützung, Vernetzen, Informieren, Gewerkschaft, Arbeit"
+      data-location="Wien, Amstetten, Baden, Bad Radkersburg, Bischofshofen, Braunau am Inn, Bruck an der Mur, Deutschlandsberg, Eferding, Eisenstadt, Feldbach, Feldkirch, Feldkirchen, Freistadt, Fürstenfeld, Gänserndorf, Gmünd, Gmunden, Graz, Grieskirchen, Güssing, Hallein, Hartberg, Hermagor, Hollabrunn, Horn, Imst, Innsbruck, Kirchdorf an der Krems, Kitzbühel, Klagenfurt, Klosterneuburg, Köflach, Korneuburg, Krems, Kufstein, Landeck, Leibnitz, Leoben, Lienz, Liezen, Lilienfeld, Linz, Melk, Mistelbach, Mödling, Murau, Mürzzuschlag, Neunkirchen, Neusiedl am See, Oberpullendorf, Oberwart, Perg, Reutte, Ried im Innkreis, Rohrbach, Salzburg, Schärding, Scheibbs, Schwaz, Schwechat, Spittal an der Drau, St. Pölten, St. Veit an der Glan, Steyr, Traun, Tulln, Villach, Vöcklabruck, Völkermarkt, Waidhofen an der Thaya, Weiz, Wels, Wiener Neustadt, Wolfsberg, Zell am See, Zeltweg, Zwettl">
       <h3>Österreichischer Gewerkschaftsbund (ÖGB)</h3>
       <p> Der ÖGB vertritt die Interessen von Arbeitnehmer:innen, setzt sich für bessere Arbeitsbedingungen ein und bietet seinen Mitgliedern Beratung und Rechtsschutz. </p>
-      <a href="oegb.at" target="_blank">Website</a>
+      <a href="https://oegb.at" target="_blank">Website</a>
       </article> <!-- oegb-->
+
       <article id="young struggle"
       class="organisation"
-      data-tags="Jugend, Kollektiv, Organisieren, Vernetzen, Mobilisieren, Antikapitalismus, Antifaschismus, International">
+      data-tags="Jugend, Kollektiv, Organisieren, Vernetzen, Mobilisieren, Antikapitalismus, Antifaschismus, International"
+      data-location="Wien, Graz">
       <h3> Young Struggle Österreich </h3>
       <p> Sozialistische Jugendorganisation, die sich gegen Kapitalismus, Faschismus und Imperialismus engagiert und politische Bildungsarbeit sowie Protestaktionen organisiert. </p>
       <a href="https://linktr.ee/ys_austria" target="_blank">Linktree</a>
       </article> <!--Young Struggle-->
+
       <article id="black voices"
       class="organisation"
-      data-tags="Antirassismus, Vernetzen, Mobilisieren, Aktivismus">
+      data-tags="Antirassismus, Vernetzen, Mobilisieren, Aktivismus, Verein"
+      data-location="Wien">
       <h3> Black Voices </h3>
       <p>Antirassistische Initiative, die durch politische Kampagnen, Bildungsarbeit und Demonstrationen auf strukturellen Rassismus aufmerksam macht.</p>
-      <a href="blackvoices.at" target="_blank">Website</a>
+      <a href="https://blackvoices.at" target="_blank">Website</a>
       </article> <!-- black voices-->
+
       <article id="Catcalls of Vienna"
       class="organisation"
-      data-tags="Verein, Feminismus, Aktivismus, Vernetzen">
+      data-tags="Verein, Feminismus, Aktivismus, Vernetzen"
+      data-location="Wien">
       <h3>Catcalls of Vienna</h3>
       <p>Queerfeministisches Kollektiv, das sexuelle Belästigung durch Kreideaktionen im öffentlichen Raum sichtbar macht und Bildungsarbeit gegen Sexismus leistet.</p>
       <a href="https://www.instagram.com/catcallsof.vie/" target="_blank">Instagram</a>
       </article> <!-- catcalls of vienna -->
+
       <article id="omas gegen rechts"
       class="organisation"
-      data-tags="Verein, Antifaschismus, Vernetzen, Mobilisieren">
+      data-tags="Verein, Antifaschismus, Vernetzen, Mobilisieren"
+      data-location="Wien, Graz, Linz, Steyr, Wels, Salzburg, Innsbruck, Klagenfurt, St. Pölten, Bregenz, Oberwart">
       <h3>Omas Gegen Rechts</h3>
       <p>Ein Zusammenschluss älterer Frauen, die österreichweit Protestaktionen und Mahnwachen gegen rechte Politik organisieren, an Demonstrationen teilnehmen, Landtagssitzungen beobachten und sich mit offenen Briefen an politische Entscheidungsträger:innen wenden.</p>
-      <a href="omasgegenrechts.at" target="_blank">Wesbite</a>
+      <a href="https://omasgegenrechts.at" target="_blank">Wesbite</a>
+      <a href="https://omasgegenrechts.at/bundeslander/" target="_blank">Regionalgruppen</a>
       </article> <!--omas gegen rechts-->
+
       <article id="FRAUEN*Streik"
       class="organisation"
-      data-tags="Feminismus, Arbeit, Organisieren">
+      data-tags="Feminismus, Arbeit, Organisieren, Vernetzen"
+      data-location="Wien, Salzburg, Innsbruck, Klagenfurt, Online">
       <h3>FRAUEN*Streik</h3>
       <p>Feministische Initiative, die sich durch Streiks, Kundgebungen und Vernetzungsarbeit für Geschlechtergerechtigkeit, faire Arbeitsbedingungen und eine gerechte Verteilung der Care-Arbeit einsetzt.</p>
-      <a href="frauenstreik.at" target="_blank">Website</a>
+      <a href="https://frauenstreik.at" target="_blank">Website</a>
+      <a href="https://www.frauenstreiken.at/aktionsgruppen/" target="_blank">Regionalgruppen</a>
       </article> <!-- frauen streik-->
+
       <article id="system change"
       class="organisation"
-      data-tags="Klima, Organisieren, Aktivismus">
+      data-tags="Klima, Organisieren, Aktivismus, Antikapitalismus"
+      data-location="Wien, Graz">
       <h3>System Change</h3>
       <p>Gesellschaftspolitische Gruppe, die sich für Klimagerechtigkeit und einen grundlegenden sozial-ökologischen Systemwandel einsetzt. Für Klimagerechtigkeit und Systemwandel</p>
-      <a href="systemchange.at" target="_blank">Website</a>
+      <a href="https://systemchange.at" target="_blank">Website</a>
       </article> <!--system change-->
+
       <article id="Fridays for Future"
       class="organisation"
-      data-tags="Klima, Aktivismus, Organisieren, Jugend">
+      data-tags="Klima, Aktivismus, Organisieren, Jugend"
+      data-location="Wien, Graz, Innsbruck, Klagenfurt, Krems, Linz, Salzburg, Vöcklabruck, St. Pölten, Feldkirch">
       <h3>Fridays For Future Austria</h3>
       <p>Fridays For Future ist eine von jungen Menschen ausgehende Klimabewegung, die sich durch Demonstrationen, Bildungsarbeit und politische Forderungen für Klimagerechtigkeit einsetzt.</p>
-      <a href="fridaysforfuture.at" target="_blank">Website</a>
+      <a href="https://fridaysforfuture.at" target="_blank">Website</a>
+      <a href="https://fridaysforfuture.at/gruppen" target="_blank">Regionalgruppen</a>
       </article> <!--fridays for future-->
+
+      <article id="hosi"
+      class="organisation"
+      data-tags="Verein, LGBTQ+, Vernetzen"
+      data-location="Wien">
+      <h3>Homosexuelle Initiative Wien (HOSI Wien)</h3>
+      <p>Die HOSI Wien vertritt die Interessen von LGBTIQ-Personen und bietet Räume für Austausch, Vernetzung, politische Arbeit und Beratung.</p>
+      <a href="https://hosiwien.at" target="_blank">Website</a>
+      </article> <!--hosi -->
+
+      <article id="mvoe"
+      class="organisation"
+      data-tags="Verein, Wohnen, Informieren, Unterstützung"
+      data-location="Wien, St. Pölten, Linz, Wels, Steyr, Gmunden, Perg, Ried im Innkreis, Salzburg, Graz, Liezen, Trofaiach, Eisenerz, Leoben, Zeltweg, Bruck an der Mur, Weiz, Leibnitz, Deutschlandsberg, Köflach, Innsbruck, Kufstein, Dornbirn, Online">
+      <h3>Mietervereinigung Österreichs (MVÖ)</h3>
+      <p>Die Mietervereinigung setzt sich für leistbares Wohnen und die Rechte von Mieter:innen ein und bietet ihren Mitgliedern wohnrechtliche Beratung und Unterstützung.</p>
+      <a href="https://mietervereinigung.at" target="_blank">Website</a>
+      </article> <!-- mvoe-->
+
+      <article id="kjoe"
+      class="organisation"
+      data-tags="Verein, Jugend, Antikapitalismus, Organisieren"
+      data-location="Wien, Graz, Linz">
+      <h3>Kommunistische Jugend Österreichs (KJÖ)</h3>
+      <p>Kommunistische Jugendorganisation, die sich durch politische Bildungsarbeit, Kampagnen und Proteste gegen Kapitalismus, Faschismus und Imperialismus einsetzt.</p>
+      <a href="https://kjoe.at" target="_blank">Website</a>
+      </article> <!--kjoe-->
+
+      <article id="kpoe"
+      class="organisation"
+      data-tags="Partei, Antikapitalismus, Organisieren"
+      data-location="Wien, Eisenstadt, Dornbirn, Innsbruck, Schwaz, Kufstein, Klagenfurt, Villach, Salzburg, Hallein, Wals-Siezenheim, Graz, Eisenerz, Fohnsdorf, Kapfenberg, Knittelfeld, Leoben, Mürzzuschlag, Voitsberg, Linz, Steyr, Wels, Ried im Innkreis, Vöcklabruck, Mondsee, St. Pölten, Amstetten, Baden, Fischamend, Gmünd, Hollabrunn, Krems, Mistelbach, Tulln, Klosterneuburg, Wiener Neustadt">
+      <h3>Kommunistische Partei Österreichs (KPÖ)</h3>
+      <p>Kommunistische Partei, die neben parlamentarischer und kommunalpolitischer Arbeit auch Mietrechtsberatung, solidarische Sozialprojekte, politische Bildungsangebote und lokale Kampagnen organisiert.</p>
+      <a href="https://kpoe.at" target="_blank">Website</a>
+      <a href="https://alte2.kpoe.at/bundeslaender/" target="_blank">Regionalgruppen</a>
+      </article> <!--kpoe-->
+
+      <article id="Mieterinnen-Initiative"
+      class="organisation"
+      data-tags="Wohnen, Verein, Informieren, Unterstützung"
+      data-location="Wien, Online">
+      <h3>Mieter*innen-Initiative (MI)</h3>
+      <p>Wohnpolitischer Verein, der kostenlose Mietrechtsberatung anbietet, Mieter:innen bei der Durchsetzung ihrer Rechte unterstützt und wohnpolitisches Engagement fördert.Mietrecht workshops and seminars. </p>
+      <a href="https://mieterinnen.org" target="_blank">Website</a>
+      </article> <!--Mieterinnen-Initiative-->
+
+      <article id="caritas"
+      class="organisation"
+      data-tags="NGO, Unterstützung, International"
+      data-location="Wien, Eisenstadt, Oberwart, Güssing, Klagenfurt, Villach, St. Pölten, Amstetten, Krems, Horn, Waidhofen an der Thaya, Korneuburg, Wiener Neustadt, Braunau am Inn, Eferding, Gmunden, Grieskirchen, Kirchdorf an der Krems, Linz, Mondsee, Perg, Ried im Innkreis, Rohrbach, Schärding, Steyr, Vöcklabruck, Wels, Salzburg, Hallein, Neumarkt am Wallersee, Bischofshofen, Zell am See, Tamsweg, Graz, Hartberg, Fürstenfeld, Weiz, Gleisdorf, Feldbach, Leibnitz, Deutschlandsberg, Voitsberg, Gratwein, Knittelfeld, Kapfenberg, Judenburg, Murau, Liezen, Stainach, Leoben, Innsbruck, Imst, Jenbach, Kufstein, Landeck, Matrei am Brenner, Lienz, Reutte, Schwaz, St. Johann in Tirol, Telfs, Uderns, Wörgl, Feldkirch, Bludenz, Dornbirn, Online">
+      <h3>Caritas Österreich</h3>
+      <p>Hilfsorganisation der katholischen Kirche, die unter anderem Notunterkünfte, Essensausgaben, Sozialberatung, Flüchtlingshilfe und Unterstützung bei finanziellen Notlagen anbietet sowie freiwillige Mitarbeit vermittelt.</p>
+      <a href="https://www.caritas.at/" target="_blank">Website</a>
+      <a href="https://www.caritas-wien.at/hilfe-angebote/" target="_blank">Hilfe finden</a>
+      <a href="https://www.caritas.at/spenden-helfen/freiwilliges-engagement/" target="_blank">Mithelfen</a>
+      </article> <!-- caritas-->
+
+      <article id="SLAA"
+      class="organisation"
+      data-tags="Suchthilfe, Vernetzen, Unterstützung"
+      data-location="Wien, Lilienfeld, Online">
+      <h3>Anonyme Sex- und Liebessüchtige (SLAA)</h3>
+      <p>Selbsthilfegemeinschaft, in der sich Menschen mit Sex-, Liebes- und Beziehungssucht durch kostenlose anonyme Treffen, gegenseitige Unterstützung und die Arbeit mit dem 12-Schritte-Programm bei ihrer Genesung helfen.</p>
+      <a href="https://slaa.de/" target="_blank">Website</a>
+      <a href="https://slaa.de/meetings/" target="_blank">Meetings</a>
+      </article> <!--SLAA-->
+
+      <article id="LINKS "
+      class="organisation"
+      data-tags="Partei, Antikapitalismus, Organisieren"
+      data-location="Wien">
+      <h3>LINKS Wien</h3>
+      <p>Linke Wiener Partei, die sich auf kommunalpolitischer Ebene und durch außerparlamentarische Arbeit für soziale Gerechtigkeit, Antirassismus, Feminismus und leistbares Wohnen einsetzt.</p>
+      <a href="https://links.wien" target="_blank">Website</a>
+      </article> <!--LINKS-->
+
+      <article id="Junge Linke"
+      class="organisation"
+      data-tags="Jugend, Verein, Antikapitalismus, Organisieren"
+      data-location="Wien, Graz, Linz, Steyr, Salzburg, Klagenfurt, Innsbruck, Krems, Eisenstadt">
+      <h3>Junge Linke</h3>
+      <p>Jugendorganisation der KPÖ, die in Ortsgruppen politische Kampagnen, Protestaktionen, Workshops und Diskussionsveranstaltungen organisiert sowie politische Bildung durch eigene Podcasts vermittelt.</p>
+      <a href="https://jungelinke.at" target="_blank">Website</a>
+      <a href="https://www.jungelinke.at/veranstaltungen" target="_blank">Veranstaltungen</a>
+      </article> <!--Junge Linke-->
+
+      <article id="AA"
+      class="organisation"
+      data-tags="Suchthilfe, Unterstützung, Vernetzen"
+      data-location="Wien, Eisenstadt, Loretto, Klagenfurt, Villach, Alland, Amstetten, Baden, Bad Vöslau, Gänserndorf, Göllersdorf, Hainburg an der Donau, Horn, Krems, Mauer bei Amstetten, Melk, Mistelbach, Mödling, Neunkirchen, Schwechat, St. Pölten, Stockerau, Tulln, Wiener Neustadt, Zwettl, Braunau am Inn, Freistadt, Kirchdorf an der Krems, Leonding, Linz, Ried im Innkreis, Rohrbach, Schärding, St. Georgen im Attergau, Stadl-Paura, Steyr, Wels, Bruck an der Großglocknerstraße, Hallein, Mittersill, Saalfelden, Salzburg, St. Johann im Pongau, Zell am See, Bärnbach, Deutschlandsberg, Feldbach, Gleisdorf, Graz, Leibnitz, Leoben, Mürzzuschlag, Weiz, Hall in Tirol, Innsbruck, Kitzbühel, Kufstein, Landeck, Lienz, Niederndorf, Schwaz, St. Johann in Tirol, Telfs, Wörgl, Bregenz, Dornbirn, Feldkirch, Götzis, Hard, Online">
+      <h3>Anonyme Alkoholiker (AA)</h3>
+      <p>Selbsthilfegemeinschaft, in der sich Menschen mit Alkoholproblemen durch kostenlose, anonyme Treffen, gegenseitigen Erfahrungsaustausch und die Arbeit mit dem 12-Schritte-Programm bei ihrer Genesung unterstützen.</p>
+      <a href="https://www.anonyme-alkoholiker.at/" target="_blank">Website</a>
+      </article> <!--AA-->
+
+      <article id="SJÖ"
+      class="organisation"
+      data-tags="Jugend, Organisieren"
+      data-location="Wien, Eisenstadt, Pinkafeld, Hornstein, Oberwart, Oberpullendorf, Klagenfurt, Villach, Feldkirchen, Hermagor, Völkermarkt, Wolfsberg, Spittal an der Drau, St. Veit an der Glan, St. Pölten, Amstetten, Bruck an der Leitha, Klosterneuburg, Linz, Rohrbach, Gallneukirchen, Freistadt, Perg, Luftenberg, Mauthausen, St. Georgen an der Gusen, Leonding, Traun, Vöcklabruck, Wolfsegg am Hausruck, Wels, Bad Ischl, Ebensee, Kirchdorf an der Krems, Sierning, Salzburg, Graz, Leoben, Innsbruck, Bregenz">
+      <h3>Sozialistische Jugend Österreich (SJÖ)</h3>
+      <p>Sozialistische Jugendorganisation mit Orts- und Bezirksgruppen, die politische Bildungsarbeit, Veranstaltungen und Kampagnen zu gesellschaftlichen und politischen Themen organisiert.</p>
+      <a href="https://sjoe.at" target="_blank">Website</a>
+      <a href="https://www.sjoe.at/wir-vor-ort" target="_blank">Regionalgruppen</a>
+      </article> <!--SJÖ-->
+
+      <article id="SOS Mitmensch"
+      class="organisation"
+      data-tags="NGO, Verein, Menschenrechte, Demokratie, Antirassismus, Aktivismus"
+      data-location="Wien">
+      <h3>SOS Mitmensch (Wien)</h3>
+      <p>Menschenrechtsorganisation, die sich durch Kampagnen, Öffentlichkeitsarbeit und politische Interessenvertretung gegen Rassismus und Diskriminierung sowie für Demokratie und soziale Rechte einsetzt.</p>
+      <a href="https://sosmitmensch.at" target="_blank">Website</a>
+      </article> <!--SOS Mitmensch-->
+
+      <article id="bizeps"
+      class="organisation"
+      data-tags="Verein, Behinderung, Unterstützung"
+      data-location="Wien, Online">
+      <h3>BIZEPS - Zentrum für Selbstbestimmtes Leben</h3>
+      <p>Berät Menschen mit Behinderungen durch Peer-Beratung, unterstützt sie bei der Organisation persönlicher Assistenz und veröffentlicht Informationen zu Barrierefreiheit, Gleichstellung und Behindertenrechten.</p>
+      <a href="https://www.bizeps.or.at/" target="_blank">Website</a>
+      <a href="https://www.bizeps.or.at/bizeps/beratung/" target="_blank">Beratung</a>
+      </article> <!-- BIZEPS -->
+
+      <article id="radeln-for-future"
+      class="organisation"
+      data-tags="Klima, Aktivismus, Mobilisieren"
+      data-location="Wien">
+      <h3>Radeln For Future</h3>
+      <p>Organisiert regelmäßig Fahrraddemonstrationen,Petitionen und öffentliche Aktionen für sichere Radwege, eine gerechtere Aufteilung des Straßenraums und eine klimafreundliche Verkehrswende in Wien.</p>
+      <a href="https://radelnforfuture.at/" target="_blank">Website</a>
+      </article> <!-- Radeln For Future -->
+
+      <article id="Lobau bleibt!"
+      class="organisation"
+      data-tags="Klima, Aktivismus, Mobilisieren, Organisieren"
+      data-location="Wien">
+      <h3>Lobau Bleibt!</h3>
+      <p>Organisiert Protestaktionen gegen den Bau der Lobau-Autobahn, öffentliche Diskussionsveranstaltungen, Workshops und offene Plena zur gemeinsamen Planung des Klimaprotests.</p>
+        <a href="https://lobaubleibt.at/" target="_blank">Website</a>
+        <a href="https://lobaubleibt.at/arbeitsgruppen/" target="_blank">Mitmachen</a>
+      </article> <!--Lobau bleibt -->
+
+      <article id="Queeres Chaos Kollektiv"
+      class="organisation"
+      data-tags="Verein, LGBTQ+, Vernetzen"
+      data-location="Innsbruck">
+      <h3>Queeres Chaos Kollektiv (QCK)</h3>
+      <p>Organisiert queere Stammtische, Kundgebungen, Spieleabende und Vernetzungstreffen in Tirol und bietet Peerberatung sowie Aufklärungsarbeit an. </p>
+      <a href="https://qck.tirol/" target="_blank">Website</a>
+      <a href="https://qck.tirol/peerberatung/" target="_blank">Peerberatung</a>
+      </article> <!--QCK-->
+
+      <article id="ga" 
+      class="organisation" data-location="Wien, Graz, Melk, Online"
+      data-tags="Suchthilfe, Unterstützung, Vernetzen">
+      <h3>Anonyme Spieler (GA)</h3>
+      <p>Selbsthilfegruppen zur Überwindung von Glücksspielsucht nach dem Zwölf-Schritte-Programm.</p>
+      <a href="https://www.anonyme-spieler.org/" target="_blank">Website</a>
+      <a href="https://gamblersanonymous.org/international-meetings/" target="_blank">Meetings</a>
+      <a href="https://www.anonyme-spieler.org/onlinemeetings/" target="_blank">Online-Meetings</a>
+      </article>
+      
     </div> <!--orgas-->
   </body>
 </html>
