@@ -278,7 +278,6 @@ p {
   left: 0;
   width: 100%;
   height: auto;
-  max-height: 30vh;
   z-index: 0;
   pointer-events: none;
   mask-image: linear-gradient(to bottom, transparent, black 15%);
