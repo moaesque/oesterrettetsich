@@ -354,3 +354,27 @@ p {
   max-height: 350px;
   overflow-y: auto;
 }
+
+.state-button {
+  background-color: #e5dfd3;
+  color: #242424;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.state-button.selected {
+  background-color: #BAA7B0;
+}
+
+.state-button.partial {
+  background-color: #BAA7B0;
+  opacity: 0.6;
+}
+
+.state-button:hover {
+  outline: 1px solid #732C2C;
+}
