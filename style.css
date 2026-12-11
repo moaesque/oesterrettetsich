@@ -94,6 +94,8 @@ p {
   font-size: 15px;
   font-weight: normal;
   font-family: futura, sans-serif;
+  position: relative;
+  z-index: 1;
 }
 
 .orga-button:hover {
