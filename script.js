@@ -35,10 +35,24 @@ function getTags(org) {
 }
 
 function getLocations(org) {
-  return (org.dataset.location || "")
+  const locations = (org.dataset.location || "")
     .split(",")
     .map(location => location.replace(/\s+/g, " ").trim())
     .filter(Boolean);
+
+  return [...new Set(
+    locations.flatMap(location => {
+      if (location === "Salzburg") {
+        return ["Salzburg"];
+      }
+
+      if (location === "Salzburg (Bundesland)") {
+        return bundeslaender["Salzburg"] || ["Salzburg"];
+      }
+
+      return bundeslaender[location] || [location];
+    })
+  )];
 }
 
 function getBundesland(city) {
@@ -97,7 +111,13 @@ function addLocationGroup(land, cities) {
   group.className = "location-group";
 
   const heading = document.createElement("summary");
-  heading.textContent = land;
+  const stateButton = document.createElement("button");
+
+  stateButton.type = "button";
+  stateButton.className = "state-button";
+  stateButton.textContent = land;
+
+  heading.appendChild(stateButton);
   group.appendChild(heading);
 
   cities.forEach(city => {
@@ -105,6 +125,43 @@ function addLocationGroup(land, cities) {
     assignedLocations.add(city);
   });
 
+  const checkboxes = [
+    ...group.querySelectorAll("input[type='checkbox']")
+  ];
+
+  function updateState() {
+    const all = checkboxes.every(box => box.checked);
+    const some = checkboxes.some(box => box.checked);
+
+    stateButton.classList.toggle("selected", all);
+    stateButton.classList.toggle("partial", some && !all);
+
+    stateButton.setAttribute(
+      "aria-pressed",
+      all ? "true" : some ? "mixed" : "false"
+    );
+  }
+
+  stateButton.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const allSelected = checkboxes.every(box => box.checked);
+
+    checkboxes.forEach(box => {
+      box.checked = !allSelected;
+    });
+
+    updateState();
+
+    group.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
+  });
+
+  group.addEventListener("change", updateState);
+
+  updateState();
   locationOptions.appendChild(group);
 }
 
