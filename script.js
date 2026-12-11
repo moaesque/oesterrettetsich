@@ -1,4 +1,3 @@
-
 const organisations = document.querySelectorAll(".organisation");
 const filters = document.getElementById("filters");
 const search = document.getElementById("search");
@@ -13,14 +12,14 @@ const bundeslaender = {
   "Kärnten": 
     ["Feldkirchen", "Hermagor", "Klagenfurt", "Spittal an der Drau", "St. Veit an der Glan", "Villach", "Völkermarkt", "Wolfsberg","Wertschach"],
   "Niederösterreich": 
-    ["Amstetten", "Baden", "Gänserndorf", "Gmünd", "Hollabrunn", "Horn", "Klosterneuburg", "Korneuburg", "Krems", "Lilienfeld", "Melk", "Mistelbach", "Mödling", "Neunkirchen", "Scheibbs", "Schwechat", "St. Pölten", "Tulln", "Waidhofen an der Thaya", "Wiener Neustadt", "Zwettl","Fischamend",	"Alland", "Bad Vöslau", "Göllersdorf", "Hainburg an der Donau", "Mauer bei Amstetten", "Stockerau", "Bruck an der Leitha","Waidhofen an der Ybbs","Gaming", "Kirchstetten"],
+    ["Amstetten", "Baden", "Gänserndorf", "Gmünd", "Hollabrunn", "Horn", "Klosterneuburg", "Korneuburg", "Krems", "Lilienfeld", "Melk", "Mistelbach", "Mödling", "Neunkirchen", "Scheibbs", "Schwechat", "St. Pölten", "Tulln", "Waidhofen an der Thaya", "Wiener Neustadt", "Zwettl","Fischamend",	"Alland", "Bad Vöslau", "Göllersdorf", "Hainburg an der Donau", "Mauer bei Amstetten", "Stockerau", "Bruck an der Leitha","Waidhofen an der Ybbs","Gaming", "Kirchstetten", "Herzogenburg", "Weinviertel"],
   "Oberösterreich": 
-    ["Braunau am Inn", "Eferding", "Freistadt", "Gmunden", "Grieskirchen", "Kirchdorf an der Krems", "Linz", "Perg", "Ried im Innkreis", "Rohrbach", "Schärding", "Steyr", "Traun", "Vöcklabruck", "Wels","Mondsee", 	"Leonding", "St. Georgen im Attergau", "Stadl-Paura", 	"Gallneukirchen", "Luftenberg", "Mauthausen", "St. Georgen an der Gusen", "Wolfsegg am Hausruck", "Bad Ischl", "Ebensee", "Sierning", "Adlwang", "Altmünster", "Arbing", "Bad Zell", "Eggendorf im Traunkreis", "Gunskirchen", "Klaus an der Pyhrnbahn", "Königswiesen", "Lohnsburg am Kobernaußerwald", "Molln", "Naarn im Machlande", "Offenhausen", "Pennewang", "Schardenberg", "Schlierbach", "St. Georgen am Walde", "Tragwein"],
+    ["Braunau am Inn", "Eferding", "Freistadt", "Gmunden", "Grieskirchen", "Kirchdorf an der Krems", "Linz", "Perg", "Ried im Innkreis", "Rohrbach", "Schärding", "Steyr", "Traun", "Vöcklabruck", "Wels","Mondsee", 	"Leonding", "St. Georgen im Attergau", "Stadl-Paura", 	"Gallneukirchen", "Luftenberg", "Mauthausen", "St. Georgen an der Gusen", "Wolfsegg am Hausruck", "Bad Ischl", "Ebensee", "Sierning", "Adlwang", "Altmünster", "Arbing", "Bad Zell", "Eggendorf im Traunkreis", "Gunskirchen", "Klaus an der Pyhrnbahn", "Königswiesen", "Lohnsburg am Kobernaußerwald", "Molln", "Naarn im Machlande", "Offenhausen", "Pennewang", "Schardenberg", "Schlierbach", "St. Georgen am Walde", "Tragwein", "Schleißheim"],
   "Salzburg": 
-    ["Bischofshofen", "Hallein", "Salzburg", "Zell am See","Wals-Siezenheim", "Neumarkt am Wallersee", "Tamsweg", "Bruck an der Großglocknerstraße", "Mittersill", "Saalfelden", "St. Johann im Pongau"],
+    ["Bischofshofen", "Hallein", "Salzburg", "Zell am See","Wals-Siezenheim", "Neumarkt am Wallersee", "Tamsweg", "Bruck an der Großglocknerstraße", "Mittersill", "Saalfelden", "St. Johann im Pongau", "Kaprun"],
   "Steiermark": 
     ["Bad Radkersburg", "Bruck an der Mur", "Deutschlandsberg", "Feldbach", "Fürstenfeld", "Graz", "Hartberg", "Köflach", "Leibnitz", "Leoben", "Liezen", "Murau", "Mürzzuschlag",
-    "Weiz", "Zeltweg","Trofaiach", "Eisenerz", "Fohnsdorf", "Kapfenberg", "Knittelfeld", "Voitsberg", 	"Gleisdorf", "Gratwein", "Judenburg", "Stainach", "Bärnbach"],
+    "Weiz", "Zeltweg","Trofaiach", "Eisenerz", "Fohnsdorf", "Kapfenberg", "Knittelfeld", "Voitsberg", 	"Gleisdorf", "Gratwein", "Judenburg", "Stainach", "Bärnbach", "Bezirk Leibnitz", "Oststeiermark"],
   "Tirol": 
     [ "Imst", "Innsbruck", "Kitzbühel", "Kufstein", "Landeck", "Lienz", "Reutte", "Schwaz", "Jenbach", "Matrei am Brenner", "St. Johann in Tirol", "Telfs", "Uderns", "Wörgl", "Hall in Tirol", "Niederndorf"],
   "Vorarlberg": 
