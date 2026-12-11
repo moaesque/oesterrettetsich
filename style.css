@@ -271,14 +271,33 @@ p {
 }
 
 .footer-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: auto;
   position: fixed;
   bottom: 0;
   left: 0;
-  mask-image: linear-gradient(to bottom, transparent, black 15%); 
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, black 15%);
+}
+
+.homepage main {
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+}
+
+.homepage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.homepage main {
+  padding: 40px;
 }
 
 #location-picker {
