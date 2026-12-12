@@ -7,7 +7,7 @@ const orgContainer = document.getElementById("orgas");
 
 const bundeslaender = {
   "Online": ["Online"],
-  "Wien": ["Wien"],
+  "Wien": ["Favoriten"],
   "Burgenland": 
     ["Eisenstadt", "Güssing", "Neusiedl am See", "Oberpullendorf", "Oberwart", "Loretto", "Pinkafeld", "Hornstein", "Eisenstadt Umgebung", "Jennersdorf", "Mattersburg", "Rust"],
   "Kärnten": 
@@ -357,3 +357,4 @@ filters.addEventListener("change", filterOrganisations);
 search.addEventListener("input", filterOrganisations);
 
 filterOrganisations();
+
