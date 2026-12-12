@@ -1,4 +1,3 @@
-
 const organisations = document.querySelectorAll(".organisation");
 const filters = document.getElementById("filters");
 const search = document.getElementById("search");
