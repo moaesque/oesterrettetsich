@@ -1,4 +1,4 @@
-const warnings = document.querySelectorAll(".warnhinweis");
+const warnings = document.querySelectorAll(".warning");
 const search = document.getElementById("search");
 const results = document.getElementById("results");
 const container = document.getElementById("warnhinweise");
@@ -8,18 +8,17 @@ function filterWarnings() {
   let count = 0;
 
   warnings.forEach(warning => {
-    warning.hidden = !warning.textContent
-      .toLowerCase().includes(query);
+warning.hidden = !(warning.querySelector("summary").textContent
+  + " " + (warning.dataset.aliases || ""))
+  .toLowerCase().includes(query);
 
     if (!warning.hidden) count++;
   });
-
- 
 }
 
 [...warnings].sort((a, b) =>
-  a.querySelector("h3").textContent.trim().localeCompare(
-    b.querySelector("h3").textContent.trim(), "de"
+  a.querySelector("summary").textContent.trim().localeCompare(
+    b.querySelector("summary").textContent.trim(), "de"
   )
 ).forEach(warning => container.appendChild(warning));
 
