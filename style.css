@@ -36,6 +36,10 @@ p {
   font-size: 18px;
 }
 
+p strong {
+  background-color: #bda79b
+}
+
 .organisation {
   background-color: white;
   border: 1px solid #cccccc;
@@ -88,7 +92,7 @@ p {
   display: inline-block;
   background-color: #732C2C;
   color: white;
-  padding: 0px 25px;
+  padding: 3px 25px;
   border-radius: 15px;
   text-decoration: none;
   font-size: 15px;
@@ -96,6 +100,16 @@ p {
   font-family: futura, sans-serif;
   position: relative;
   z-index: 1;
+  line-height: 1.2;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.orga-button h2,
+.orga-button h3,
+.orga-button h4,
+.orga-button p {
+  margin: 8px 0;
 }
 
 .orga-button:hover {
@@ -107,8 +121,10 @@ p {
  background-color: #732C2C;
  color: white;
  padding: 8px 16px;
+ font-family: futura;
  border-radius: 5px;
  font-size: 14px;
+ text-decoration: none;
 }
 
 .home-button:hover{
@@ -309,7 +325,8 @@ p {
   box-sizing: border-box;
 }
 
-#location-picker summary {
+#location-picker > summary {
+  font-family: futura;
   cursor: pointer;
 }
 
@@ -397,4 +414,20 @@ p {
 
 .state-button:hover {
   outline: 1px solid #732C2C;
+}
+
+.warning summary {
+    cursor: pointer;
+    font-family: futura;
+}
+
+.warning[hidden] {
+    display: none;
+}
+
+.warning {
+    background-color: #e5dfd2;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
 }
