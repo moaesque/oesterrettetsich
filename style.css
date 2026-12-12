@@ -1,4 +1,3 @@
-
 body {
   background-color: #f5f0e6;
   color: #000f08;
@@ -163,6 +162,13 @@ p strong {
   color:#000f08;
 }
 
+#filters label:has(input:indeterminate) {
+    background-color: #aba6af;
+    color: ##aba6af;
+    text-decoration: line-through;
+    border-color: #596475;
+}
+
 #filters label:hover,
 #filters label:focus-within {
   outline: 1px solid #732C2C;
@@ -285,10 +291,6 @@ p strong {
   display: none !important;
 }
 
-.warnhinweis[hidden] {
-  display: none !important;
-}
-
 .footer-image {
   position: fixed;
   bottom: 0;
@@ -314,10 +316,6 @@ p strong {
   padding: 0;
 }
 
-.homepage main {
-  padding: 40px;
-}
-
 #location-picker {
   background-color: #E4DFD3;
   border-radius: 6px;
@@ -332,9 +330,9 @@ p strong {
 }
 
 .location-options {
-  max-height: 250px;
   overflow-y: auto;
   padding: 10px;
+  max-height: 350px;
 }
 
 .location-heading {
@@ -386,11 +384,6 @@ p strong {
 
 .location-group[hidden] {
   display: none !important;
-}
-
-.location-options {
-  max-height: 350px;
-  overflow-y: auto;
 }
 
 .state-button {
