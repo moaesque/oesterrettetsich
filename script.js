@@ -7,7 +7,7 @@ const orgContainer = document.getElementById("orgas");
 
 const bundeslaender = {
   "Online": ["Online"],
-  "Wien": ["Favoriten"],
+  "Wien": ["10.Favoriten", "7.Neubau"],
   "Burgenland": 
     ["Eisenstadt", "Güssing", "Neusiedl am See", "Oberpullendorf", "Oberwart", "Loretto", "Pinkafeld", "Hornstein", "Eisenstadt Umgebung", "Jennersdorf", "Mattersburg", "Rust"],
   "Kärnten": 
@@ -252,9 +252,11 @@ filters.appendChild(tagFilters);
 // SEARCH AND FILTERING
 
 function filterOrganisations() {
-  const selectedTags = [
-    ...tagFilters.querySelectorAll("input:checked")
-  ].map(input => input.value);
+  const selectedTags = [...tagFilters.querySelectorAll('input[data-state="include"]')]
+     .map(input => input.value);
+
+  const excludedTags = [...tagFilters.querySelectorAll('input[data-state="exclude"]')]
+     .map(input => input.value);
 
   const selectedLocations = [
   ...locationFilters.querySelectorAll("input:checked")
@@ -265,9 +267,9 @@ function filterOrganisations() {
   let count = 0;
 
   organisations.forEach(org => {
-    const matchesTags = selectedTags.every(tag =>
-      getTags(org).includes(tag)
-    );
+    const matchesTags =
+    selectedTags.every(tag => getTags(org).includes(tag)) &&
+    excludedTags.every(tag => !getTags(org).includes(tag));
 
     const matchesLocation =
       selectedLocations.length === 0 ||
@@ -298,8 +300,9 @@ function filterOrganisations() {
   tagFilters.querySelectorAll("label").forEach(label => {
     const checkbox = label.querySelector("input");
 
-    label.hidden = !checkbox.checked &&
-      !availableTags.has(checkbox.value);
+    label.hidden =
+    (!checkbox.dataset.state || checkbox.dataset.state === "neutral") &&
+    !availableTags.has(checkbox.value);
   });
 
   results.textContent = count + " Anknüpfungspunkt(e) gefunden";
@@ -352,6 +355,24 @@ sortedOrgs.forEach(org => {
 });
 
 // ACTIVATE EVERYTHING
+
+tagFilters.addEventListener("change", (event) => {
+    const input = event.target;
+
+    if (!input.matches('input[type="checkbox"]')) return;
+
+    const state = input.dataset.state || "neutral";
+
+    const nextState = {
+        neutral: "include",
+        include: "exclude",
+        exclude: "neutral"
+    }[state];
+
+    input.dataset.state = nextState;
+    input.checked = nextState === "include";
+    input.indeterminate = nextState === "exclude";
+});
 
 filters.addEventListener("change", filterOrganisations);
 search.addEventListener("input", filterOrganisations);
